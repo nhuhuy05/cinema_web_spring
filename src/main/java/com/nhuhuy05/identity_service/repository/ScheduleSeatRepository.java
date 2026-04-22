@@ -1,0 +1,19 @@
+package com.nhuhuy05.identity_service.repository;
+
+import com.nhuhuy05.identity_service.entity.Schedule;
+import com.nhuhuy05.identity_service.entity.ScheduleSeat;
+import com.nhuhuy05.identity_service.entity.Seat;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public interface ScheduleSeatRepository extends JpaRepository<ScheduleSeat, Integer> {
+    List<ScheduleSeat> findByScheduleId(int scheduleId);
+    Optional<ScheduleSeat> findByScheduleAndSeat(Schedule schedule, Seat seat);
+    // Truy vấn tất cả ghế trong một phòng và có trạng thái booked = true
+    List<ScheduleSeat> findBySchedule_Room_Id(int roomId);
+}
+
